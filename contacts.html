@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты · Wanderlust</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">✈</span> Wanderlust
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="tours.html">Туры</a></li>
+                    <li><a href="favorites.html">Избранное</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li class="active"><a href="contacts.html">Контакты</a></li>
+                    <span id="authButtons">
+                        <a href="login.html" class="btn btn-outline">Войти</a>
+                        <a href="register.html" class="btn btn-primary">Регистрация</a>
+                    </span>
+                    <span id="userMenu" style="display:none; align-items:center; gap:12px;">
+                        <a href="profile.html">👤 Профиль</a>
+                        <button onclick="logout()" class="btn btn-danger">Выйти</button>
+                    </span>
+                </ul>
+            </nav>
+            <div class="burger"><span></span><span></span><span></span></div>
+        </div>
+    </header>
+
+    <section class="section" style="padding-top:140px;">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <span class="section-badge">Контакты</span>
+                    <h1>Свяжитесь с нами</h1>
+                    <p>Подберём тур, ответим на вопросы, поможем с визой</p>
+                    <div class="contact-detail">
+                        <div class="contact-icon">📍</div>
+                        <div><h4>Адрес</h4><span>Москва, ул. Арбат, 10</span></div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="contact-icon">📞</div>
+                        <div><h4>Телефон</h4><span>+7 (495) 123-45-67</span></div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="contact-icon">✉️</div>
+                        <div><h4>Email</h4><span>hello@wanderlust.ru</span></div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Оставьте заявку</h3>
+                    <form>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Имя</label>
+                                <input type="text" placeholder="Ваше имя" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Телефон</label>
+                                <input type="tel" placeholder="+7 (___) ___-__-__" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Направление</label>
+                            <select>
+                                <option>Выберите направление</option>
+                                <option>Европа</option>
+                                <option>Азия</option>
+                                <option>Африка</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Сообщение</label>
+                            <textarea placeholder="Опишите пожелания..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;">Отправить</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo">
+                        <span class="logo-icon">✈</span> Wanderlust
+                    </a>
+                    <p>Тур-агентство с 2015 года. Более 50 000 довольных путешественников.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Направления</h4>
+                    <ul>
+                        <li>Европа</li>
+                        <li>Азия</li>
+                        <li>Африка</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <p>Москва, ул. Арбат, 10</p>
+                    <p>+7 (495) 123-45-67</p>
+                    <p>hello@wanderlust.ru</p>
+                </div>
+            </div>
+            <div class="footer-bottom">© 2026 Wanderlust Travel. Все права защищены.</div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            checkSession();
+        });
+    </script>
+</body>
+</html>

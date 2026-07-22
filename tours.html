@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Туры · Wanderlust</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">✈</span> Wanderlust
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li class="active"><a href="tours.html">Туры</a></li>
+                    <li><a href="favorites.html">Избранное</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                    <span id="authButtons">
+                        <a href="login.html" class="btn btn-outline">Войти</a>
+                        <a href="register.html" class="btn btn-primary">Регистрация</a>
+                    </span>
+                    <span id="userMenu" style="display:none; align-items:center; gap:12px;">
+                        <a href="profile.html">👤 Профиль</a>
+                        <button onclick="logout()" class="btn btn-danger">Выйти</button>
+                    </span>
+                </ul>
+            </nav>
+            <div class="burger"><span></span><span></span><span></span></div>
+        </div>
+    </header>
+
+    <section class="section" style="padding-top:140px;">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Каталог</span>
+                <h2>Все направления</h2>
+                <p>Найдите путешествие своей мечты</p>
+            </div>
+
+            <div class="filters-bar">
+                <div class="filter-search">
+                    <input type="text" id="searchInput" placeholder="🔍 Поиск по названию или стране..." oninput="filterTours()">
+                </div>
+                <div class="filter-group">
+                    <select id="filterCountry" onchange="filterTours()">
+                        <option value="">Все страны</option>
+                    </select>
+                    <select id="filterPrice" onchange="filterTours()">
+                        <option value="">Любая цена</option>
+                        <option value="0-100000">до 100 000 ₽</option>
+                        <option value="100000-150000">100 000 – 150 000 ₽</option>
+                        <option value="150000-999999">от 150 000 ₽</option>
+                    </select>
+                    <select id="filterDays" onchange="filterTours()">
+                        <option value="">Любая длительность</option>
+                        <option value="1-7">до 7 дней</option>
+                        <option value="8-14">8 – 14 дней</option>
+                    </select>
+                    <select id="sortBy" onchange="filterTours()">
+                        <option value="default">По умолчанию</option>
+                        <option value="price_asc">Цена: по возрастанию</option>
+                        <option value="price_desc">Цена: по убыванию</option>
+                        <option value="days_asc">Длительность: короткие</option>
+                        <option value="days_desc">Длительность: долгие</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="tours-grid" id="toursGrid"></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo"><span class="logo-icon">✈</span> Wanderlust</a>
+                    <p>Тур-агентство с 2015 года.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Направления</h4>
+                    <ul><li>Европа</li><li>Азия</li><li>Африка</li></ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <p>Москва, ул. Арбат, 10</p>
+                    <p>hello@wanderlust.ru</p>
+                </div>
+            </div>
+            <div class="footer-bottom">© 2026 Wanderlust Travel</div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            checkSession();
+            loadToursWithFilters();
+        });
+    </script>
+</body>
+</html>

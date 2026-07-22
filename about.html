@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О нас · Wanderlust</title>
+    <link rel="stylesheet" href="css/main.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">✈</span> Wanderlust
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="tours.html">Туры</a></li>
+                    <li><a href="favorites.html">Избранное</a></li>
+                    <li class="active"><a href="about.html">О нас</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                    <span id="authButtons">
+                        <a href="login.html" class="btn btn-outline">Войти</a>
+                        <a href="register.html" class="btn btn-primary">Регистрация</a>
+                    </span>
+                    <span id="userMenu" style="display:none; align-items:center; gap:12px;">
+                        <a href="profile.html">👤 Профиль</a>
+                        <button onclick="logout()" class="btn btn-danger">Выйти</button>
+                    </span>
+                </ul>
+            </nav>
+            <div class="burger"><span></span><span></span><span></span></div>
+        </div>
+    </header>
+
+    <section class="section" style="padding-top:140px;">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">О компании</span>
+                <h2>Кто мы такие</h2>
+                <p>Помогаем путешествовать с 2015 года</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-image" style="background-image:url(https://pzrorgqgegrapjynajip.supabase.co/storage/v1/object/public/tour-images/travel.jpg);background-size:cover;background-position:center;">
+                </div>
+                <div class="about-text">
+                    <h2>Мы делаем путешествия доступными</h2>
+                    <p>Wanderlust — тур-агентство с 2015 года. За это время мы отправили в путешествия более 50 000 человек по 30 странам мира.</p>
+                    <p>Наша команда — это 40 профессионалов, которые лично проверяют отели, гидов и маршруты, чтобы ваш отдых был идеальным.</p>
+                    <p>Мы работаем напрямую с отелями и авиакомпаниями, поэтому наши цены всегда ниже рыночных.</p>
+                    <div class="about-stats">
+                        <div class="about-stat">
+                            <h3>50 000+</h3>
+                            <span>Туристов</span>
+                        </div>
+                        <div class="about-stat">
+                            <h3>30</h3>
+                            <span>Стран</span>
+                        </div>
+                        <div class="about-stat">
+                            <h3>500+</h3>
+                            <span>Туров</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo"><span class="logo-icon">✈</span> Wanderlust</a>
+                    <p>Тур-агентство с 2015 года. Более 50 000 довольных путешественников.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Направления</h4>
+                    <ul><li>Европа</li><li>Азия</li><li>Африка</li></ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <p>Москва, ул. Арбат, 10</p>
+                    <p>hello@wanderlust.ru</p>
+                </div>
+            </div>
+            <div class="footer-bottom">© 2026 Wanderlust Travel</div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            checkSession();
+        });
+    </script>
+</body>
+</html>

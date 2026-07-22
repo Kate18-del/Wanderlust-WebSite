@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тур · Wanderlust</title>
+    <link rel="stylesheet" href="css/main.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo"><span class="logo-icon">✈</span> Wanderlust</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="tours.html">Туры</a></li>
+                    <li><a href="favorites.html">Избранное</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <span id="authButtons"><a href="login.html" class="btn btn-outline">Войти</a></span>
+                    <span id="userMenu" style="display:none;gap:12px;align-items:center;"><a href="profile.html">Профиль</a><button onclick="logout()" class="btn btn-danger">Выйти</button></span>
+                </ul>
+            </nav>
+            <div class="burger"><span></span><span></span><span></span></div>
+        </div>
+    </header>
+
+    <section class="tour-detail-section">
+        <div class="container">
+            <div class="tour-detail-grid" id="tourDetail"></div>
+        </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+        <div class="container">
+            <h2 style="font-family:'Playfair Display',serif;margin-bottom:20px;">Отзывы</h2>
+            <div id="reviewForm" style="background:var(--white);padding:25px;border-radius:var(--radius);margin-bottom:20px;box-shadow:var(--shadow);">
+                <div id="starRating" style="font-size:28px;margin-bottom:12px;">
+                    <span onclick="setRating(1)" style="cursor:pointer;">☆</span>
+                    <span onclick="setRating(2)" style="cursor:pointer;">☆</span>
+                    <span onclick="setRating(3)" style="cursor:pointer;">☆</span>
+                    <span onclick="setRating(4)" style="cursor:pointer;">☆</span>
+                    <span onclick="setRating(5)" style="cursor:pointer;">☆</span>
+                </div>
+                <div class="form-group"><textarea id="reviewText" placeholder="Ваш отзыв..."></textarea></div>
+                <button class="btn btn-primary" onclick="submitReview()">Оставить отзыв</button>
+            </div>
+            <div id="reviewsList"></div>
+        </div>
+    </section>
+
+    <!-- Модалка бронирования -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal-panel">
+            <h3>✈️ Забронировать тур</h3>
+            <input type="hidden" id="bookingTourId">
+            <div class="form-group"><label>Телефон</label><input type="tel" id="bookingPhone" placeholder="+7 (___) ___-__-__"></div>
+            <div class="form-group"><label>Количество человек</label><input type="number" id="bookingPeople" value="1" min="1" max="10"></div>
+            <div style="padding:16px;background:var(--gray-100);border-radius:var(--radius-sm);margin-bottom:16px;">
+                Цена за человека: <strong id="bookingPrice">0 ₽</strong><br>
+                Итого: <strong id="bookingTotal" style="font-size:20px;">0 ₽</strong>
+            </div>
+            <button class="btn btn-primary" style="width:100%;" onclick="submitBooking()">Подтвердить бронирование</button>
+            <button class="btn btn-outline" style="width:100%;margin-top:8px;" onclick="closeBooking()">Отмена</button>
+        </div>
+    </div>
+
+    <footer class="footer"><div class="container"><div class="footer-bottom">© 2026 Wanderlust Travel</div></div></footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            checkSession();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль · Wanderlust</title>
+    <link rel="stylesheet" href="css/main.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">✈</span> Wanderlust
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="tours.html">Туры</a></li>
+                    <li><a href="favorites.html">Избранное</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                    <span id="userMenu" style="display:flex; align-items:center; gap:12px;">
+                        <button onclick="logout()" class="btn btn-danger">Выйти</button>
+                    </span>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="profile-section">
+        <div class="container">
+            <div class="profile-grid">
+                <div class="profile-sidebar">
+                    <div class="avatar-wrapper" onclick="document.getElementById('avatarInput').click()">
+                        <div class="profile-avatar" id="avatarPreview">
+                            <span id="profileInitial">✈</span>
+                        </div>
+                        <div class="avatar-edit-icon">📷</div>
+                    </div>
+                    <input type="file" id="avatarInput" accept="image/*" style="display:none;" onchange="uploadAvatar(event)">
+                    <h3 id="profileName">—</h3>
+                    <p class="email-text" id="profileEmail">—</p>
+                </div>
+                <div class="profile-content">
+                    <h2>Редактировать профиль</h2>
+                    <form onsubmit="event.preventDefault(); saveProfile();">
+                        <div class="form-group">
+                            <label>Имя</label>
+                            <input type="text" id="editName" placeholder="Ваше имя">
+                        </div>
+                        <div class="form-group">
+                            <label>Телефон</label>
+                            <input type="tel" id="editPhone" placeholder="+7 (___) ___-__-__">
+                        </div>
+                        <button type="submit" class="btn btn-primary">💾 Сохранить</button>
+                    </form>
+
+                    <h2 style="margin-top:40px;">Мои бронирования</h2>
+                    <table class="bookings-table">
+                        <thead>
+                            <tr>
+                                <th>№</th>
+                                <th>Тур</th>
+                                <th>Людей</th>
+                                <th>Сумма</th>
+                                <th>Статус</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookingsBody">
+                            <tr><td colspan="5" style="text-align:center;padding:40px;color:var(--gray-500);">Загрузка...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo"><span class="logo-icon">✈</span> Wanderlust</a>
+                    <p>Тур-агентство с 2015 года.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Направления</h4>
+                    <ul><li>Европа</li><li>Азия</li><li>Африка</li></ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <p>Москва, ул. Арбат, 10</p>
+                    <p>hello@wanderlust.ru</p>
+                </div>
+            </div>
+            <div class="footer-bottom">© 2026 Wanderlust Travel</div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            checkSession();
+            loadBookings();
+        });
+    </script>
+</body>
+</html>

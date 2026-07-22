@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust · Тур-агентство</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">✈</span> Wanderlust
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li class="active"><a href="index.html">Главная</a></li>
+                    <li><a href="tours.html">Туры</a></li>
+                    <li><a href="favorites.html">Избранное</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                    <button class="theme-toggle" onclick="toggleTheme()" title="Тёмная тема">🌓</button>
+                    <span id="authButtons">
+                        <a href="login.html" class="btn btn-outline">Войти</a>
+                        <a href="register.html" class="btn btn-primary">Регистрация</a>
+                    </span>
+                    <span id="userMenu" style="display:none; align-items:center; gap:12px;">
+                        <a href="profile.html">👤 Профиль</a>
+                        <button onclick="logout()" class="btn btn-danger">Выйти</button>
+                    </span>
+                </ul>
+            </nav>
+            <div class="burger"><span></span><span></span><span></span></div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-badge">🌍 Более 50 направлений</span>
+                <h1>Откройте мир <span>с нами</span></h1>
+                <p>Индивидуальные и групповые туры по всему миру. Подберём путешествие под ваш бюджет и настроение.</p>
+                <div class="hero-buttons">
+                    <a href="tours.html" class="btn btn-primary">Смотреть туры</a>
+                    <a href="about.html" class="btn btn-outline">О компании</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-main" id="heroImage" style="background-image:url(https://pzrorgqgegrapjynajip.supabase.co/storage/v1/object/public/tour-images/beach.jpg);background-size:cover;background-position:center;">
+                </div>
+                <div class="hero-image-badge">
+                    <span class="emoji">🏝️</span>
+                    <div class="text">
+                        <strong>500+ туров</strong>
+                        <span>в 30 странах</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section features-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Почему мы</span>
+                <h2>Путешествуйте без забот</h2>
+                <p>Берём всё на себя — вам остаётся только наслаждаться</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h4>Безопасность</h4>
+                    <p>Проверенные партнёры и страховка включены</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h4>Поддержка 24/7</h4>
+                    <p>На связи в любой точке мира</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💎</div>
+                    <h4>VIP-сервис</h4>
+                    <p>Индивидуальный подход к каждому</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h4>Лучшие цены</h4>
+                    <p>Прямые контракты с отелями</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Популярное</span>
+                <h2>Горячие предложения</h2>
+                <p>Туры, которые выбирают чаще всего</p>
+            </div>
+            <div class="tours-grid" id="popularTours"></div>
+        </div>
+    </section>
+
+    <div class="container">
+        <section class="cta-section">
+            <h2>Готовы к приключениям?</h2>
+            <p>Оставьте заявку, и мы подберём идеальный тур за 15 минут</p>
+            <a href="contacts.html" class="btn btn-white">Подобрать тур</a>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="color:#fff;">
+                        <span class="logo-icon">✈</span> Wanderlust
+                    </a>
+                    <p>Тур-агентство с 2015 года. Более 50 000 довольных путешественников.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Направления</h4>
+                    <ul>
+                        <li>Европа</li>
+                        <li>Азия</li>
+                        <li>Африка</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <p>Москва, ул. Арбат, 10</p>
+                    <p>+7 (495) 123-45-67</p>
+                    <p>hello@wanderlust.ru</p>
+                </div>
+            </div>
+            <div class="footer-bottom">© 2026 Wanderlust Travel. Все права защищены.</div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            checkSession();
+            loadPopularTours();
+            initTheme()
+        });
+    </script>
+</body>
+</html>
